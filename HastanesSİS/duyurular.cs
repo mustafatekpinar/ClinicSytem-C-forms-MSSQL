@@ -1,0 +1,39 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using System.Data.SqlClient;
+namespace HastanesSİS
+{
+    public partial class duyurular : Form
+    {
+        public duyurular()
+        {
+            InitializeComponent();
+        }
+        veritabani baglan = new veritabani();
+        private void duyurular_Load(object sender, EventArgs e)
+        {
+            DataTable dt = new DataTable(); 
+            SqlDataAdapter da=new SqlDataAdapter("Select *from Duyurular",baglan.veri());
+            da.Fill(dt);
+            dataGridView1.DataSource = dt;
+            baglan.veri().Close();
+            tazele();
+
+
+        }
+        void tazele()
+        {
+            DataTable dt = new DataTable();
+            SqlDataAdapter da = new SqlDataAdapter("Select *from Duyurular", baglan.veri());
+            da.Fill(dt);
+            dataGridView1.DataSource = dt;
+        }
+    }
+}
